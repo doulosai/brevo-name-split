@@ -1,4 +1,8 @@
+import { rejectUnauthorizedCron } from "../lib/cron-auth.js";
+
 export default async function handler(req, res) {
+  if (rejectUnauthorizedCron(req, res)) return;
+
   const apiKey = process.env.BREVO_API_KEY;
   if (!apiKey) return res.status(500).send("Missing API key");
 
